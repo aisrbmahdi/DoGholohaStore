@@ -1,0 +1,264 @@
+@page
+@model DoGholoha.Web.Pages.Admin.Orders.IndexModel
+
+<style>
+    .orders-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #eef1f5;
+        box-shadow: 0 2px 10px rgba(15, 30, 50, 0.06);
+        overflow: hidden;
+    }
+
+    .orders-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.4rem;
+        border-bottom: 1px solid #f0f3f7;
+    }
+
+        .orders-card-head h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+            color: #1f2d3d;
+        }
+
+    .orders-count {
+        font-size: .78rem;
+        color: #8493a3;
+        background: #f4f6f9;
+        padding: .25rem .7rem;
+        border-radius: 20px;
+        direction: ltr;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .9rem;
+    }
+
+        .orders-table thead th {
+            text-align: right;
+            font-weight: 600;
+            font-size: .78rem;
+            color: #8493a3;
+            padding: .9rem 1rem;
+            background: #f9fbfd;
+            border-bottom: 1px solid #eef1f5;
+            white-space: nowrap;
+        }
+
+        .orders-table tbody td {
+            padding: .85rem 1rem;
+            border-bottom: 1px solid #f4f6f9;
+            color: #33475b;
+            vertical-align: middle;
+        }
+
+        .orders-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .orders-table tbody tr:hover {
+            background: #f9fbfd;
+        }
+
+    .order-link {
+        font-weight: 600;
+        color: #2563eb;
+        text-decoration: none;
+        direction: ltr;
+        display: inline-block;
+        text-align: right;
+    }
+
+        .order-link:hover {
+            text-decoration: underline;
+        }
+
+    .customer-name {
+        font-weight: 600;
+        color: #1f2d3d;
+    }
+
+    .customer-phone {
+        font-size: .76rem;
+        color: #9aa7b4;
+        direction: ltr;
+        display: inline-block;
+    }
+
+    .ship-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        font-size: .78rem;
+        font-weight: 600;
+        padding: .22rem .65rem;
+        border-radius: 20px;
+    }
+
+    .ship-snapp {
+        background: #eef4ff;
+        color: #2563eb;
+    }
+
+    .ship-tipax {
+        background: #fff4e0;
+        color: #e08a00;
+    }
+
+    .amount {
+        font-weight: 600;
+        color: #1f2d3d;
+        direction: ltr;
+        display: inline-block;
+        text-align: right;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: .22rem .7rem;
+        border-radius: 20px;
+        font-size: .76rem;
+        font-weight: 600;
+        background: #eef4ff;
+        color: #2563eb;
+    }
+
+    .date-text {
+        font-size: .8rem;
+        color: #8493a3;
+        direction: ltr;
+        display: inline-block;
+        text-align: right;
+    }
+
+    .actions {
+        text-align: left;
+        white-space: nowrap;
+    }
+
+        .actions a {
+            font-size: .8rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: #2563eb;
+            padding: .3rem .7rem;
+            border-radius: 6px;
+            background: #eef4ff;
+            transition: background .15s ease;
+        }
+
+            .actions a:hover {
+                background: #dfeaff;
+            }
+
+    .empty-state {
+        padding: 3rem 1rem;
+        text-align: center;
+        color: #9aa7b4;
+        font-size: .9rem;
+    }
+
+    @@media (max-width: 760px) {
+        .orders-table thead {
+            display: none;
+        }
+
+        .orders-table tbody td {
+            display: block;
+            padding: .45rem 1rem;
+        }
+
+        .orders-table tbody tr {
+            display: block;
+            border-bottom: 1px solid #eef1f5;
+            padding: .6rem 0;
+        }
+
+        .orders-table tbody td::before {
+            content: attr(data-label);
+            display: inline-block;
+            width: 80px;
+            color: #9aa7b4;
+            font-size: .75rem;
+        }
+
+        .actions {
+            text-align: right;
+            padding-top: .4rem !important;
+        }
+    }
+</style>
+
+<div class="orders-card">
+    <div class="orders-card-head">
+        <h2><i class="bi bi-receipt" style="color:#4f8cff; margin-left:.35rem;"></i> سفارش‌ها</h2>
+        <span class="orders-count">@Model.Items.Count.ToString("N0") مورد</span>
+    </div>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:.5rem;"></i>
+            سفارشی ثبت نشده است.
+        </div>
+    }
+    else
+    {
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>شماره</th>
+                    <th>مشتری</th>
+                    <th>ارسال</th>
+                    <th>مبلغ (تومان)</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model.Items)
+                {
+                    var isSnapp = o.ShippingProvider == ShippingProvider.Snapp;
+                    <tr>
+                        <td data-label="شماره">
+                            <a class="order-link" asp-page="./Details" asp-route-id="@o.Id">#@o.OrderNumber</a>
+                        </td>
+                        <td data-label="مشتری">
+                            <div class="customer-name">@o.CustomerName</div>
+                            <span class="customer-phone">@o.Phone</span>
+                        </td>
+                        <td data-label="ارسال">
+                            @if (isSnapp)
+                            {
+                                <span class="ship-badge ship-snapp"><i class="bi bi-lightning-charge-fill"></i> اسنپ</span>
+                            }
+                            else
+                            {
+                                <span class="ship-badge ship-tipax"><i class="bi bi-truck"></i> تیپاکس</span>
+                            }
+                        </td>
+                        <td data-label="مبلغ">
+                            <span class="amount">@o.Total.ToString("N0")</span>
+                        </td>
+                        <td data-label="وضعیت">
+                            <span class="status-badge">@o.Status</span>
+                        </td>
+                        <td data-label="تاریخ">
+                            <span class="date-text">@o.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</span>
+                        </td>
+                        <td class="actions" data-label="">
+                            <a asp-page="./Details" asp-route-id="@o.Id">جزئیات</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

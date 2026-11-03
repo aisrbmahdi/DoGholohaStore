@@ -1,0 +1,56 @@
+@page
+@model DoGholoha.Web.Pages.Checkout.IndexModel
+<div class="page-wrap">
+    <p class="page-kicker" dir="ltr">Checkout</p>
+    <h1 class="page-title">تسویه حساب</h1>
+    <p class="page-sub">آدرس، ارسال و پرداخت امن</p>
+
+    <div asp-validation-summary="ModelOnly" style="color:#8b1e1e;margin-bottom:1rem"></div>
+
+    <form method="post" class="checkout-grid">
+        <div class="panel">
+            <h2 style="margin-top:0">مشخصات گیرنده</h2>
+            <div class="form-grid">
+                <label>نام و نام خانوادگی<input asp-for="FullName" required /></label>
+                <label>موبایل<input asp-for="Phone" required placeholder="09xxxxxxxxx" /></label>
+                <label>ایمیل<input asp-for="Email" type="email" /></label>
+                <label>استان<input asp-for="Province" required /></label>
+                <label>شهر<input asp-for="City" required /></label>
+                <label>آدرس<textarea asp-for="Street" rows="3" required></textarea></label>
+                <label>کد پستی<input asp-for="PostalCode" /></label>
+                <label>یادداشت<textarea asp-for="Notes" rows="2"></textarea></label>
+            </div>
+
+            <h2>روش ارسال</h2>
+            @foreach (var q in Model.Quotes)
+            {
+                <label class="ship-option">
+                    <input type="radio" asp-for="ShippingProvider" value="@q.Provider" />
+                    <span>
+                        <strong>@q.ProviderName</strong>
+                        <div style="font-size:.85rem;color:var(--ink-soft)">@q.Description · حدود @q.EstimatedDays روز</div>
+                    </span>
+                    <strong>@(q.Cost == 0 ? "رایگان" : q.Cost.ToString("N0"))</strong>
+                </label>
+            }
+        </div>
+
+        <aside class="panel">
+            <h2 style="margin-top:0">خلاصه سفارش</h2>
+            @foreach (var item in Model.Cart.Items)
+            {
+                <div style="display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0;font-size:.92rem">
+                    <span>@item.Name × @item.Quantity</span>
+                    <span>@item.LineTotal.ToString("N0")</span>
+                </div>
+            }
+            <hr style="border:0;border-top:1px solid var(--line);margin:1rem 0" />
+            <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem">
+                <span>قابل پرداخت</span>
+                <span>@Model.Cart.SubTotal.ToString("N0")+ارسال</span>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;margin-top:1.25rem">پرداخت آنلاین</button>
+            <p style="font-size:.8rem;color:var(--ink-soft);margin-top:.8rem">پس از پرداخت موفق، ارسال با اسنپ یا تیپاکس ثبت می‌شود.</p>
+        </aside>
+    </form>
+</div>

@@ -1,0 +1,15 @@
+## Build
+**/bin/
+**/obj/
+**/.vs/
+*.user
+!src/DoGholoha.Web/DoGholoha.Web.csproj.user
+
+## Local databases
+*.db
+*.db-shm
+*.db-wal
+
+## Logs / secrets
+*.log
+appsettings.*.local.json

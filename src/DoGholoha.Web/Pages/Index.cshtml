@@ -1,0 +1,58 @@
+﻿@page
+@model DoGholoha.Web.Pages.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "خانه";
+}
+@section Head {
+    <link rel="preload" as="image" href="@Url.Content("~/images/hero-man.jpg")" fetchpriority="high" />
+}
+<section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero-media" aria-hidden="true">
+        <video id="heroVideo" class="home-hero-video" muted loop playsinline autoplay preload="metadata" disablepictureinpicture poster="@Url.Content("~/images/hero-man.jpg")">
+            <source src="@Url.Content("~/videos/hero.mp4")" type="video/mp4" />
+        </video>
+        <img class="home-hero-still" src="~/images/hero-man.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high" />
+    </div>
+    <div class="home-hero-shade" aria-hidden="true"></div>
+    <div class="home-hero-glass" aria-hidden="true"></div>
+
+    <div class="home-hero-copy">
+        <h1 id="home-title" class="sr-only">دو قلوها — پوشاک مردانه</h1>
+        <span class="home-kicker" dir="ltr">
+            <i aria-hidden="true"></i>
+            Menswear Boutique
+        </span>
+        <div class="home-wordmark" dir="ltr" aria-hidden="true">
+            <span class="home-wordmark-fill">DO</span>
+            <span class="home-wordmark-outline">GHOLUHA</span>
+        </div>
+        <p class="home-lead">پوشاک مردانه، با پرو روی سه مدل</p>
+
+        <nav class="home-actions" aria-label="کالکشن‌های مردانه">
+            <a class="home-pill" asp-page="/Products/Index" asp-route-category="Clothing">کالکشن پوشاک</a>
+            <a class="home-pill home-pill-store" asp-page="/Store/Index">ورود به بوتیک</a>
+            <a class="home-pill" asp-page="/Products/Index" asp-route-category="Sneakers">کالکشن کفش</a>
+            <a class="home-pill" asp-page="/Products/Index" asp-route-category="Accessories">کالکشن اکسسوری</a>
+        </nav>
+
+        <div class="home-stats">
+            <article>
+                <strong>@Model.ProductCount+</strong>
+                <span>محصول مردانه</span>
+            </article>
+            <article>
+                <strong>۳</strong>
+                <span>کالکشن</span>
+            </article>
+            <article>
+                <strong>۲۴h</strong>
+                <span>ارسال سریع</span>
+            </article>
+            <article>
+                <strong>%۹۹</strong>
+                <span>رضایت</span>
+            </article>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,121 @@
+﻿@using DoGholoha.Application.Interfaces
+@inject ICartService CartService
+@{
+    var cart = CartService.GetCart();
+    var storeName = "دو قلوها";
+    var path = Context.Request.Path.Value ?? "";
+    bool navActive(string fragment) => path.Equals(fragment, StringComparison.OrdinalIgnoreCase)
+        || (fragment != "/" && path.StartsWith(fragment, StringComparison.OrdinalIgnoreCase));
+}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171a1e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>@ViewData["Title"] — @storeName</title>
+    <meta name="description" content="بوتیک پوشاک مردانه دو قلوها — خرید لباس، کفش و اکسسوری آقایان با تجربه سه‌بعدی و پرو روی مدل" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="@(ViewData["BodyClass"] as string)">
+    <a class="skip-link" href="#main">رفتن به محتوا</a>
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <a class="brand" asp-page="/Index" aria-label="@storeName">
+                <span class="brand-mark" aria-hidden="true">
+                    <span class="twin twin-a"></span>
+                    <span class="twin twin-b"></span>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-fa">@storeName</span>
+                    <span class="brand-en">DO GHOLUHA</span>
+                </span>
+            </a>
+            <nav class="nav-main" aria-label="منوی اصلی">
+                <a class="@(navActive("/") && !navActive("/Store") && !navActive("/Products") && !navActive("/Cart") ? "is-active" : null)" asp-page="/Index">خانه</a>
+                <a class="@(navActive("/Store") ? "is-active" : null)" asp-page="/Store/Index">بوتیک</a>
+                <a class="@(navActive("/Products") ? "is-active" : null)" asp-page="/Products/Index">کاتالوگ</a>
+                <a class="@(navActive("/Cart") ? "is-active" : null)" asp-page="/Cart/Index">سبد</a>
+            </nav>
+            <a class="cart-chip" asp-page="/Cart/Index" aria-label="سبد خرید">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span class="cart-chip-label">سبد</span>
+                @if (cart.ItemCount > 0)
+                {
+                    <em class="cart-count">@cart.ItemCount</em>
+                }
+            </a>
+        </div>
+    </header>
+
+    <main id="main">
+        @RenderBody()
+    </main>
+
+    <nav class="mobile-nav" aria-label="ناوبری موبایل">
+        <a class="@(navActive("/") && !navActive("/Store") && !navActive("/Products") && !navActive("/Cart") ? "is-active" : null)" asp-page="/Index">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>خانه</span>
+        </a>
+        <button type="button" id="searchOpen" aria-label="جست‌وجو" aria-controls="searchSheet">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>جست‌وجو</span>
+        </button>
+        <a class="@(navActive("/Products") ? "is-active" : null)" asp-page="/Products/Index">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 7h14v12H5V7Zm2-3h10l1 3H6l1-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>کاتالوگ</span>
+        </a>
+        <a class="@(navActive("/Store") ? "is-active" : null)" asp-page="/Store/Index">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 10 12 4l8 6v10H4V10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>بوتیک</span>
+        </a>
+        <a class="@(navActive("/Cart") ? "is-active" : null)" asp-page="/Cart/Index">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>سبد</span>
+            @if (cart.ItemCount > 0)
+            {
+                <em class="mobile-nav-count">@cart.ItemCount</em>
+            }
+        </a>
+    </nav>
+
+    <div class="search-sheet" id="searchSheet" hidden>
+        <form class="search-sheet-form" method="get" asp-page="/Products/Index">
+            <label class="sr-only" for="mobileSearch">جست‌وجوی محصول</label>
+            <input id="mobileSearch" type="search" name="q" placeholder="جست‌وجو با نام یا کد، مثل 1001" autocomplete="off" />
+            <div class="search-sheet-actions">
+                <button class="btn btn-dark" type="submit">جست‌وجو</button>
+                <button class="btn btn-outline" type="button" id="searchClose">بستن</button>
+            </div>
+        </form>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong class="brand-fa">@storeName</strong>
+                <p>پوشاک مردانه، کفش و اکسسوری — بوتیک سه‌بعدی دو قلوها</p>
+            </div>
+            <div>
+                <p>ارسال با اسنپ و تیپاکس</p>
+                <p>پرداخت امن زرین‌پال</p>
+                <p class="footer-links"><a asp-page="/Privacy">درباره ما</a>
+                   <span aria-hidden="true">·</span> <a asp-page="/Admin/Login">مدیریت</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

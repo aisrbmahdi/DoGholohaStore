@@ -1,0 +1,50 @@
+@page "{id:guid}"
+@model DoGholoha.Web.Pages.Admin.Orders.DetailsModel
+@{
+    var o = Model.Order!;
+}
+<div class="admin-card" style="margin-bottom:1rem">
+    <div class="admin-card-head">
+        <h2>@o.OrderNumber</h2>
+        <a class="btn btn-outline" asp-page="./Index">بازگشت</a>
+    </div>
+    <div class="form-grid-2" style="margin-top:.5rem">
+        <div><span class="muted">مشتری</span><div><strong>@o.CustomerName</strong></div></div>
+        <div><span class="muted">موبایل</span><div>@o.Phone</div></div>
+        <div><span class="muted">ایمیل</span><div>@(string.IsNullOrEmpty(o.Email) ? "—" : o.Email)</div></div>
+        <div><span class="muted">وضعیت</span><div>@o.Status</div></div>
+        <div><span class="muted">ارسال</span><div>@(o.ShippingProvider == ShippingProvider.Snapp ? "اسنپ" : "تیپاکس")</div></div>
+        <div><span class="muted">رهگیری</span><div>@(o.TrackingCode ?? "—")</div></div>
+        <div class="full"><span class="muted">آدرس</span><div>@o.Address</div></div>
+        @if (!string.IsNullOrWhiteSpace(o.Notes))
+        {
+            <div class="full"><span class="muted">یادداشت</span><div>@o.Notes</div></div>
+        }
+    </div>
+</div>
+
+<div class="admin-card">
+    <h2 class="admin-section-title">اقلام</h2>
+    <table class="admin-table">
+        <thead>
+            <tr><th>محصول</th><th>سایز</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var i in o.Items)
+        {
+            <tr>
+                <td>@i.ProductName</td>
+                <td>@(i.Size ?? "—")</td>
+                <td>@i.Quantity</td>
+                <td>@i.UnitPrice.ToString("N0")</td>
+                <td>@((i.UnitPrice * i.Quantity).ToString("N0"))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    <div style="margin-top:1rem;text-align:left;font-weight:700">
+        <div>جمع جزء: @o.SubTotal.ToString("N0")</div>
+        <div>ارسال: @o.ShippingCost.ToString("N0")</div>
+        <div style="font-size:1.15rem;margin-top:.35rem">قابل پرداخت: @o.Total.ToString("N0") تومان</div>
+    </div>
+</div>

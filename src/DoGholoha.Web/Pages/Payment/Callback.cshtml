@@ -1,0 +1,25 @@
+@page
+@model DoGholoha.Web.Pages.Payment.CallbackModel
+<div class="page-wrap">
+    <div class="success-box panel">
+        @if (Model.Success)
+        {
+            <h1 class="page-title">پرداخت موفق</h1>
+            <p>سفارش شما ثبت و برای ارسال آماده شد.</p>
+            <div class="code">@Model.OrderNumber</div>
+            <p>کد پیگیری پرداخت: <strong>@Model.RefId</strong></p>
+            @if (!string.IsNullOrEmpty(Model.TrackingCode))
+            {
+                <p>ارسال با <strong>@Model.ShippingName</strong></p>
+                <p>کد رهگیری مرسوله: <strong>@Model.TrackingCode</strong></p>
+            }
+            <a class="btn btn-dark" asp-page="/Index">بازگشت به فروشگاه</a>
+        }
+        else
+        {
+            <h1 class="page-title">پرداخت ناموفق</h1>
+            <p>@Model.Message</p>
+            <a class="btn btn-dark" asp-page="/Cart/Index">بازگشت به سبد</a>
+        }
+    </div>
+</div>

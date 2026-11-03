@@ -1,0 +1,15 @@
+@page
+@model DoGholoha.Web.Pages.Payment.SimulateModel
+<div class="page-wrap">
+    <div class="success-box panel">
+        <p class="store-kicker" style="color:var(--oak)">ZARINPAL SANDBOX</p>
+        <h1 class="page-title">درگاه پرداخت آزمایشی</h1>
+        <p>سفارش <strong>@Model.OrderNumber</strong></p>
+        <p class="code">@Model.Amount.ToString("N0") تومان</p>
+        <p style="color:var(--ink-soft)">این صفحه جایگزین زرین‌پال در محیط توسعه است. برای اتصال واقعی، MerchantId را در تنظیمات وارد کنید.</p>
+        <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem">
+            <a class="btn btn-dark" asp-page="./Callback" asp-route-Authority="@Model.Authority" asp-route-Status="OK">پرداخت موفق</a>
+            <a class="btn btn-outline" asp-page="./Callback" asp-route-Authority="@Model.Authority" asp-route-Status="NOK">انصراف</a>
+        </div>
+    </div>
+</div>

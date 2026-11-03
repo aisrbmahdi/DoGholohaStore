@@ -1,0 +1,510 @@
+@page "{id:guid?}"
+@model DoGholoha.Web.Pages.Admin.Products.EditModel
+@{
+    var gallery = Model.GalleryList;
+}
+
+<style>
+    .edit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    @@media (max-width: 1024px) {
+        .edit-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .edit-card {
+        background: #fff;
+        border-radius: 14px;
+        border: 1px solid #eef1f5;
+        box-shadow: 0 2px 10px rgba(15, 30, 50, 0.06);
+        padding: 1.4rem 1.4rem 1.6rem;
+    }
+
+    .edit-section-title {
+        font-size: .95rem;
+        font-weight: 700;
+        color: #1f2d3d;
+        margin: 1.6rem 0 1rem;
+        padding-bottom: .55rem;
+        border-bottom: 1px solid #eef1f5;
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+    }
+
+        .edit-section-title:first-child {
+            margin-top: 0;
+        }
+
+        .edit-section-title i {
+            color: #4f8cff;
+            font-size: .95rem;
+        }
+
+    .form-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .9rem 1rem;
+    }
+
+    @@media (max-width: 640px) {
+        .form-grid-2 {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-grid-2 .full {
+        grid-column: 1 / -1;
+    }
+
+    .edit-card label {
+        display: flex;
+        flex-direction: column;
+        gap: .35rem;
+        font-size: .8rem;
+        font-weight: 600;
+        color: #5b6b7b;
+    }
+
+    .edit-card input:not([type="color"]):not([type="checkbox"]):not([type="file"]),
+    .edit-card select,
+    .edit-card textarea {
+        width: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: .6rem .85rem;
+        font-size: .88rem;
+        color: #33475b;
+        background: #fbfcfe;
+        outline: none;
+        transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        font-weight: 500;
+    }
+
+        .edit-card input:focus,
+        .edit-card select:focus,
+        .edit-card textarea:focus {
+            border-color: #4f8cff;
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.15);
+            background: #fff;
+        }
+
+    .edit-card textarea {
+        resize: vertical;
+        min-height: 90px;
+    }
+
+    .edit-card input[type="file"] {
+        border: 1px dashed #cfd9e6;
+        border-radius: 10px;
+        padding: .65rem .8rem;
+        font-size: .82rem;
+        color: #5b6b7b;
+        background: #fbfcfe;
+        cursor: pointer;
+        transition: border-color .15s ease, background .15s ease;
+    }
+
+        .edit-card input[type="file"]:hover {
+            border-color: #4f8cff;
+            background: #f5f9ff;
+        }
+
+    .edit-card input[type="color"] {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 4px;
+        background: #fbfcfe;
+        cursor: pointer;
+    }
+
+    .checks-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 1.5rem;
+        margin-top: 1.4rem;
+        padding: 1rem 1.1rem;
+        background: #f9fbfd;
+        border: 1px solid #eef1f5;
+        border-radius: 12px;
+    }
+
+        .checks-row label {
+            flex-direction: row;
+            align-items: center;
+            gap: .5rem;
+            font-size: .85rem;
+            color: #33475b;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checks-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4f8cff;
+            cursor: pointer;
+        }
+
+    .edit-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .6rem;
+        margin-top: 1.5rem;
+        padding-top: 1.3rem;
+        border-top: 1px solid #eef1f5;
+    }
+
+    .btn-primary-save {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        border: none;
+        border-radius: 10px;
+        padding: .7rem 1.4rem;
+        font-size: .9rem;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(135deg, #4f8cff, #7c5cff);
+        box-shadow: 0 4px 12px rgba(79, 140, 255, 0.30);
+        cursor: pointer;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+        .btn-primary-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(79, 140, 255, 0.40);
+        }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        border: 1px solid #d7e2f2;
+        background: #fff;
+        color: #2563eb;
+        border-radius: 10px;
+        padding: .7rem 1.2rem;
+        font-size: .9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .15s ease, border-color .15s ease;
+    }
+
+        .btn-secondary:hover {
+            background: #eef4ff;
+            border-color: #bcd2f5;
+            color: #1d4fd6;
+        }
+
+    /* ---- Preview panel ---- */
+    .preview-panel {
+        position: sticky;
+        top: 1rem;
+    }
+
+    .preview-frame {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #eef1f5;
+        background: linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.2)), var(--swatch, #f4f6f9);
+        aspect-ratio: 4 / 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+
+        .preview-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .preview-frame .muted {
+            color: #6b7a8a;
+            font-size: .85rem;
+            font-weight: 500;
+            background: rgba(255,255,255,.75);
+            padding: .4rem .9rem;
+            border-radius: 20px;
+        }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: .6rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        background: #f4f6f9;
+        aspect-ratio: 1;
+        transition: border-color .15s ease, transform .15s ease;
+    }
+
+        .gallery-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .gallery-item.is-primary {
+            border-color: #4f8cff;
+            box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .primary-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #4f8cff;
+            color: #fff;
+            font-size: .6rem;
+            font-weight: 700;
+            padding: .1rem .4rem;
+            border-radius: 20px;
+        }
+
+    .gallery-actions {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: flex;
+        gap: .25rem;
+        padding: .3rem;
+        background: linear-gradient(180deg, transparent, rgba(15,30,50,.75));
+        transform: translateY(100%);
+        transition: transform .2s ease;
+    }
+
+    .gallery-item:hover .gallery-actions {
+        transform: translateY(0);
+    }
+
+    .gallery-actions form {
+        flex: 1;
+    }
+
+    .gallery-actions .linkish {
+        width: 100%;
+        border: none;
+        background: rgba(255,255,255,.92);
+        color: #2563eb;
+        font-size: .68rem;
+        font-weight: 700;
+        padding: .3rem .2rem;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background .15s ease;
+    }
+
+        .gallery-actions .linkish:hover {
+            background: #fff;
+        }
+
+        .gallery-actions .linkish.danger {
+            color: #d6335a;
+        }
+
+            .gallery-actions .linkish.danger:hover {
+                background: #ffe9ec;
+            }
+
+    .panel-hint {
+        font-size: .8rem;
+        color: #9aa7b4;
+        line-height: 1.7;
+        background: #f9fbfd;
+        border: 1px dashed #dfe7f0;
+        border-radius: 10px;
+        padding: .8rem .9rem;
+    }
+</style>
+
+<div class="edit-grid">
+    <form method="post" enctype="multipart/form-data" class="edit-card">
+        <h2 class="edit-section-title">
+            <i class="bi bi-box-seam"></i> اطلاعات محصول
+        </h2>
+        <div class="form-grid-2">
+            <label>
+                نام محصول *
+                <input asp-for="Input.Name" required />
+            </label>
+            <label>
+                اسلاگ (خالی = خودکار)
+                <input asp-for="Input.Slug" placeholder="auto-from-name" />
+            </label>
+            <label>
+                کد محصول (خالی = خودکار)
+                <input asp-for="Input.Code" dir="ltr" placeholder="1053" />
+            </label>
+            <label>
+                دسته
+                <select asp-for="Input.Category">
+                    @foreach (ProductCategory cat in Enum.GetValues<ProductCategory>())
+                    {
+                        <option value="@cat">@CategoryNames.ToPersian(cat)</option>
+                    }
+                </select>
+            </label>
+            <label>
+                برند
+                <input asp-for="Input.Brand" />
+            </label>
+            <label>
+                قیمت فروش (تومان) *
+                <input asp-for="Input.Price" type="number" min="0" step="1000" required />
+            </label>
+            <label>
+                قیمت قبل تخفیف
+                <input asp-for="Input.CompareAtPrice" type="number" min="0" step="1000" placeholder="اختیاری" />
+            </label>
+            <label>
+                موجودی
+                <input asp-for="Input.Stock" type="number" min="0" />
+            </label>
+            <label>
+                رنگ هگز
+                <input asp-for="Input.ColorHex" type="color" />
+            </label>
+            <label class="full">
+                سایزها (با ویرگول)
+                <input asp-for="Input.SizesText" placeholder="S,M,L,XL یا 40,41,42" />
+            </label>
+            <label class="full">
+                توضیحات
+                <textarea asp-for="Input.Description" rows="4"></textarea>
+            </label>
+        </div>
+
+        <h2 class="edit-section-title">
+            <i class="bi bi-images"></i> تصاویر
+        </h2>
+        <div class="form-grid-2">
+            <label class="full">
+                تصویر اصلی (آپلود فایل)
+                <input asp-for="PrimaryUpload" type="file" accept="image/*" />
+            </label>
+            <label class="full">
+                افزودن تصاویر گالری
+                <input asp-for="GalleryUploads" type="file" accept="image/*" multiple />
+            </label>
+            <label class="full">
+                آدرس تصویر اصلی (دستی)
+                <input asp-for="Input.ImageUrl" placeholder="/images/..." />
+            </label>
+            <input type="hidden" asp-for="Input.GalleryUrls" />
+        </div>
+
+        <h2 class="edit-section-title">
+            <i class="bi bi-geo-alt"></i> موقعیت در مغازه سه‌بعدی
+        </h2>
+        <div class="form-grid-2">
+            <label>
+                منطقه (Zone)
+                <input asp-for="Input.StoreZone" />
+            </label>
+            <label>
+                X
+                <input asp-for="Input.StorePosX" type="number" step="0.1" />
+            </label>
+            <label>
+                Y
+                <input asp-for="Input.StorePosY" type="number" step="0.1" />
+            </label>
+            <label>
+                Z
+                <input asp-for="Input.StorePosZ" type="number" step="0.1" />
+            </label>
+        </div>
+
+        <div class="checks-row">
+            <label>
+                <input asp-for="Input.IsFeatured" />
+                <span>محصول ویژه</span>
+            </label>
+            <label>
+                <input asp-for="Input.IsActive" />
+                <span>فعال در فروشگاه</span>
+            </label>
+        </div>
+
+        <div class="edit-actions">
+            <button type="submit" class="btn-primary-save">
+                <i class="bi bi-check2-circle"></i> ذخیره محصول
+            </button>
+            <a class="btn-secondary" asp-page="./Index">
+                <i class="bi bi-arrow-right"></i> بازگشت به لیست
+            </a>
+        </div>
+    </form>
+
+    <aside class="edit-card preview-panel">
+        <h2 class="edit-section-title">
+            <i class="bi bi-eye"></i> پیش‌نمایش و گالری
+        </h2>
+
+        <div class="preview-frame" style="--swatch:@Model.Input.ColorHex">
+            @if (!string.IsNullOrWhiteSpace(Model.Input.ImageUrl))
+            {
+                <img src="@Model.Input.ImageUrl" alt="پیش‌نمایش" />
+            }
+            else
+            {
+                <span class="muted">هنوز تصویری نیست</span>
+            }
+        </div>
+
+        @if (!Model.IsNew && gallery.Count > 0)
+        {
+            <div class="gallery-grid">
+                @foreach (var url in gallery)
+                {
+                    var isPrimary = url == Model.Input.ImageUrl;
+                    <div class="gallery-item @(isPrimary ? "is-primary" : null)">
+                        <img src="@url" alt="" />
+                        @if (isPrimary)
+                        {
+                            <span class="primary-badge">اصلی</span>
+                        }
+                        <div class="gallery-actions">
+                            <form method="post" asp-page-handler="SetPrimary">
+                                <input type="hidden" name="url" value="@url" />
+                                <button type="submit" class="linkish">اصلی</button>
+                            </form>
+                            <form method="post" asp-page-handler="RemoveImage" onsubmit="return confirm('حذف شود؟');">
+                                <input type="hidden" name="RemoveGalleryUrl" value="@url" />
+                                <button type="submit" class="linkish danger">حذف</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="panel-hint">
+                پس از ذخیره می‌توانید تصاویر را اصلی کنید یا حذف کنید. چند فایل را یکجا آپلود کنید.
+            </p>
+        }
+    </aside>
+</div>

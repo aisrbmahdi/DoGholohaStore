@@ -1,0 +1,96 @@
+@page
+@model DoGholoha.Web.Pages.Store.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "بوتیک سه‌بعدی";
+}
+@Html.AntiForgeryToken()
+<section class="store-stage is-inside" id="storeStage" aria-label="بوتیک سه‌بعدی دو قلوها">
+    <canvas id="storeCanvas" tabindex="0" aria-label="فضای داخلی بوتیک"></canvas>
+    <div class="store-veil" aria-hidden="true"></div>
+    <div class="store-crosshair" id="storeCrosshair" aria-hidden="false"></div>
+    <a class="store-exit store-exit-top" asp-page="/Index">خروج</a>
+
+    <div class="store-hud" id="storeHud">
+        <div class="store-intro" id="storeIntro" hidden></div>
+
+        <div class="store-inside-bar" id="insideBar">
+            <div class="hint-bar" id="hintBarInside">قدم بزنید · لباس را روی مدل مرد بپوشانید</div>
+        </div>
+
+        <aside class="nearby-rail" id="nearbyRail" aria-label="اجناس نزدیک">
+            <div class="nearby-sheet" id="nearbySheet">
+                <div class="nearby-title">اجناس نزدیک</div>
+                <div class="nearby-list" id="nearbyList"></div>
+            </div>
+        </aside>
+
+        <aside class="outfit-hud is-min" id="outfitHud" aria-label="لباس مدل">
+            <div class="outfit-title">انتخاب مدل</div>
+            <div class="model-picker" id="modelPicker"></div>
+            <div class="outfit-details">
+                <div class="outfit-title">لباس روی تن</div>
+                <div class="outfit-slots" id="outfitSlots"></div>
+                <button type="button" class="btn btn-outline" id="outfitReset">ریست لباس</button>
+            </div>
+            <button type="button" class="outfit-toggle" id="outfitToggle" aria-expanded="false">لباس روی تن</button>
+        </aside>
+
+        <div class="hint-bar store-hint" id="hintBar" hidden></div>
+    </div>
+
+    <div class="store-dock" id="storeDock">
+        <a class="store-exit store-exit-dock" asp-page="/Index">خروج</a>
+        <div class="move-pad" id="movePad" aria-label="کنترل حرکت">
+            <div class="move-pad-ring">
+                <button type="button" class="move-btn move-n" data-dir="w" aria-label="جلو"><span>▲</span></button>
+                <button type="button" class="move-btn move-w" data-dir="a" aria-label="چپ"><span>◀</span></button>
+                <button type="button" class="move-btn move-s" data-dir="s" aria-label="عقب"><span>▼</span></button>
+                <button type="button" class="move-btn move-e" data-dir="d" aria-label="راست"><span>▶</span></button>
+                <div class="move-pad-core" aria-hidden="true"></div>
+            </div>
+        </div>
+        <button type="button" class="nearby-toggle" id="nearbyToggle" aria-expanded="false">نزدیک شما</button>
+    </div>
+
+    <aside class="product-panel" id="productPanel" aria-live="polite">
+        <div class="panel-handle" aria-hidden="true"></div>
+        <button type="button" class="panel-close" id="panelClose" aria-label="بستن">×</button>
+        <div class="panel-body">
+            <div class="panel-media">
+                <img id="panelImage" alt="" width="320" height="320" decoding="async" />
+            </div>
+            <div class="panel-copy">
+                <h2 id="panelTitle">محصول</h2>
+                <div class="price" id="panelPrice"></div>
+                <p class="meta" id="panelMeta"></p>
+                <div class="panel-actions">
+                    <button type="button" class="btn btn-dark" id="panelWear">پوشیدن روی مدل</button>
+                    <button type="button" class="btn btn-outline" id="panelAdd">افزودن به سبد</button>
+                    <a class="btn btn-outline" id="panelLink" href="#">جزئیات</a>
+                </div>
+            </div>
+        </div>
+    </aside>
+</section>
+
+<script id="store-markers" type="application/json">
+@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Markers.Select(m => new {
+    id = m.Id.ToString(),
+    name = m.Name,
+    slug = m.Slug,
+    price = m.Price,
+    colorHex = m.ColorHex,
+    imageUrl = m.ImageUrl,
+    category = (int)m.Category,
+    x = m.X,
+    y = m.Y,
+    z = m.Z,
+    zone = m.Zone,
+    code = m.Code
+})))
+</script>
+
+@section Scripts {
+    <script type="module" src="~/js/store3d.js" asp-append-version="true"></script>
+}

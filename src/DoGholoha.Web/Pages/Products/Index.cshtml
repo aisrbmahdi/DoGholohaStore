@@ -1,0 +1,57 @@
+@page
+@model DoGholoha.Web.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "کاتالوگ";
+}
+<div class="page-wrap">
+    <p class="page-kicker" dir="ltr">The Collection</p>
+    <h1 class="page-title">کاتالوگ بوتیک</h1>
+    <p class="page-sub">منتخب پوشاک مردانه، کفش و اکسسوری — با تخفیف‌های ویژه دو قلوها</p>
+
+    <form method="get" class="catalog-search">
+        <input type="search" name="q" value="@Model.Q" placeholder="جست‌وجو با نام یا کد، مثل 1001" />
+        <button class="chip" type="submit">جستجو</button>
+    </form>
+
+    <div class="filters">
+        <a class="chip @(Model.Category is null ? "active" : "")" asp-page="./Index">همه</a>
+        @foreach (ProductCategory cat in Enum.GetValues<ProductCategory>())
+        {
+            <a class="chip @(Model.Category == cat ? "active" : "")" asp-page="./Index" asp-route-category="@cat">@CategoryNames.ToPersian(cat)</a>
+        }
+    </div>
+
+    <div class="grid-products">
+        @foreach (var p in Model.Products)
+        {
+            <article class="product-card">
+                <a asp-page="./Details" asp-route-slug="@p.Slug">
+                    <div class="thumb" style="--swatch:@p.ColorHex">
+                        @if (p.DiscountPercent is int disc)
+                        {
+                            <span class="discount-badge catalog-badge">%@disc-</span>
+                        }
+                        <img src="@p.ImageUrl" alt="@p.Name" loading="lazy" decoding="async" width="640" height="640" />
+                        @if (!string.IsNullOrWhiteSpace(p.Code))
+                        {
+                            <span class="code-chip" dir="ltr">@p.Code</span>
+                        }
+                    </div>
+                    <div class="body">
+                        <h3>@p.Name</h3>
+                        <div class="cat">@p.CategoryName</div>
+                        <div class="row">
+                            <div class="price-tag">
+                                @if (p.CompareAtPrice is decimal old)
+                                {
+                                    <span class="price-old">@old.ToString("N0")</span>
+                                }
+                                @p.Price.ToString("N0") <small>تومان</small>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </article>
+        }
+    </div>
+</div>

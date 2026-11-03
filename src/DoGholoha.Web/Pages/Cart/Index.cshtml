@@ -1,0 +1,60 @@
+@page
+@model DoGholoha.Web.Pages.Cart.IndexModel
+<div class="page-wrap cart-page">
+    <p class="page-kicker" dir="ltr">Your Selection</p>
+    <h1 class="page-title">سبد خرید</h1>
+    <p class="page-sub">محصولات انتخاب‌شده از مغازه دو قلوها</p>
+
+    @if (Model.Cart.Items.Count == 0)
+    {
+        <div class="panel cart-empty">
+            <p>سبد خالی است.</p>
+            <a class="btn btn-dark" asp-page="/Products/Index">رفتن به کاتالوگ</a>
+        </div>
+    }
+    else
+    {
+        @foreach (var item in Model.Cart.Items)
+        {
+            <div class="cart-line">
+            <div class="cart-photo">
+                <img src="@item.ImageUrl" alt="" style="background:@item.ColorHex" width="104" height="112" />
+                @if (!string.IsNullOrWhiteSpace(item.Code))
+                {
+                    <span class="code-chip" dir="ltr">@item.Code</span>
+                }
+            </div>
+                <div>
+                    <strong>@item.Name</strong>
+                    <div class="cart-meta">
+                        @if (!string.IsNullOrEmpty(item.Size)) { <span>سایز @item.Size</span> }
+                        · @item.UnitPrice.ToString("N0") تومان
+                    </div>
+                    <form method="post" asp-page-handler="Update" class="qty-control">
+                        <input type="hidden" name="productId" value="@item.ProductId" />
+                        <input type="hidden" name="variantId" value="@item.VariantId" />
+                        <button type="submit" name="quantity" value="@(item.Quantity - 1)" aria-label="کم کردن">−</button>
+                        <span>@item.Quantity</span>
+                        <button type="submit" name="quantity" value="@(item.Quantity + 1)" aria-label="زیاد کردن">+</button>
+                    </form>
+                </div>
+                <div class="cart-side">
+                    <div class="price-tag">@item.LineTotal.ToString("N0")</div>
+                    <form method="post" asp-page-handler="Remove">
+                        <input type="hidden" name="productId" value="@item.ProductId" />
+                        <input type="hidden" name="variantId" value="@item.VariantId" />
+                        <button type="submit" class="btn btn-outline cart-remove">حذف</button>
+                    </form>
+                </div>
+            </div>
+        }
+
+        <div class="panel cart-summary">
+            <div>
+                <div class="cart-sum-label">جمع جزء</div>
+                <div class="price-tag cart-sum">@Model.Cart.SubTotal.ToString("N0") تومان</div>
+            </div>
+            <a class="btn btn-dark" asp-page="/Checkout/Index">ادامه و پرداخت</a>
+        </div>
+    }
+</div>

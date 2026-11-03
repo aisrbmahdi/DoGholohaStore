@@ -1,0 +1,14 @@
+﻿@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "خطا";
+}
+<div class="page-wrap">
+    <h1 class="page-title">خطایی رخ داد</h1>
+    <p class="page-sub">لطفاً دوباره تلاش کنید یا به فروشگاه برگردید.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    }
+    <p><a class="btn btn-primary" asp-page="/Index">بازگشت به فروشگاه</a></p>
+</div>

@@ -1,0 +1,84 @@
+@page "{slug}"
+@model DoGholoha.Web.Pages.Products.DetailsModel
+@{
+    var p = Model.Product!;
+    var gallery = new List<string>();
+    if (!string.IsNullOrWhiteSpace(p.ImageUrl)) gallery.Add(p.ImageUrl);
+    foreach (var g in p.GalleryUrls)
+        if (!gallery.Contains(g, StringComparer.OrdinalIgnoreCase)) gallery.Add(g);
+}
+<div class="page-wrap">
+    <div class="detail-layout">
+        <div>
+            <div class="detail-visual" style="--swatch:@p.ColorHex" id="detailMain">
+                <img src="@gallery[0]" alt="@p.Name" width="420" height="420" id="detailMainImg" />
+                @if (!string.IsNullOrWhiteSpace(p.Code))
+                {
+                    <span class="code-chip" dir="ltr">@p.Code</span>
+                }
+            </div>
+            @if (gallery.Count > 1)
+            {
+                <div class="detail-thumbs">
+                    @foreach (var img in gallery)
+                    {
+                        <button type="button" class="detail-thumb" data-src="@img" style="--swatch:@p.ColorHex">
+                            <img src="@img" alt="" loading="lazy" />
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+        <div class="detail-info">
+            <div class="detail-kicker">@p.CategoryName · @p.Brand</div>
+            <h1>@p.Name</h1>
+            @if (!string.IsNullOrWhiteSpace(p.Code))
+            {
+                <p class="product-code" dir="ltr">@p.Code</p>
+            }
+            <div class="price-tag detail-price">
+                @if (p.CompareAtPrice is decimal old && old > p.Price)
+                {
+                    <span class="price-old">@old.ToString("N0")</span>
+                    <span class="discount-badge">%@((int)Math.Round((1 - (p.Price / old)) * 100))-</span>
+                }
+                @p.Price.ToString("N0") تومان
+            </div>
+            <p>@p.Description</p>
+
+            <form method="post">
+                @if (p.Variants.Count > 0)
+                {
+                    <div class="detail-label">سایز</div>
+                    <div class="variant-list">
+                        @foreach (var v in p.Variants)
+                        {
+                            <label>
+                                <input type="radio" name="VariantId" value="@v.Id" @(v == p.Variants[0] ? "checked" : null) />
+                                <span>@v.Size</span>
+                            </label>
+                        }
+                    </div>
+                }
+                <label class="qty-field">
+                    تعداد
+                    <input type="number" name="Quantity" value="1" min="1" max="10" />
+                </label>
+                <div class="detail-actions">
+                    <button type="submit" class="btn btn-dark">افزودن به سبد</button>
+                    <a class="btn btn-outline" asp-page="/Products/Index">بازگشت به کاتالوگ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+<script>
+document.querySelectorAll('.detail-thumb').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const img = document.getElementById('detailMainImg');
+    if (img) img.src = btn.dataset.src;
+  });
+});
+</script>
+}

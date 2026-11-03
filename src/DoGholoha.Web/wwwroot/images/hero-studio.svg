@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4f0"/>
+      <stop offset="45%" stop-color="#e8e4de"/>
+      <stop offset="100%" stop-color="#d9d3cb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#f0ece6" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#cfc8be" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbfaf7"/>
+      <stop offset="100%" stop-color="#d8d2c8"/>
+    </linearGradient>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g transform="translate(800,510)" filter="url(#soft)" opacity=".92">
+    <ellipse cx="0" cy="210" rx="280" ry="70" fill="#c4beb4" opacity=".28"/>
+    <path d="M-210 240 C-230 40 -160 -40 -90 -70 C-40 -88 40 -88 90 -70 C160 -40 230 40 210 240 Z" fill="url(#shirt)"/>
+    <path d="M-28 -68 C-20 -8 -12 70 0 240 L0 240 C12 70 20 -8 28 -68 C12 -78 -12 -78 -28 -68Z" fill="#efeae3"/>
+    <circle cx="0" cy="-150" r="86" fill="#efe8df"/>
+    <path d="M-70 -128 C-90 -210 -40 -250 0 -252 C40 -250 90 -210 70 -128" fill="#d9d0c4"/>
+    <path d="M-38 -70 C-8 -58 8 -58 38 -70" fill="none" stroke="#c9c1b6" stroke-width="6"/>
+  </g>
+  <rect width="1600" height="900" fill="#f4f1ec" opacity=".28"/>
+</svg>
