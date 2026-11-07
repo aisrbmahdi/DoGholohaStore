@@ -1,0 +1,35 @@
+@page
+@model DoGholoha.Web.Pages.Admin.Categories.IndexModel
+
+<div class="admin-stats">
+    <div class="stat">
+        <span><i class="bi bi-tags"></i> تعداد دسته‌ها</span>
+        <strong>@Model.Items.Count.ToString("N0")</strong>
+    </div>
+    <div class="stat">
+        <span><i class="bi bi-box-seam"></i> کل محصولات</span>
+        <strong>@Model.TotalProducts.ToString("N0")</strong>
+    </div>
+    <div class="stat">
+        <span><i class="bi bi-check2-circle"></i> فعال</span>
+        <strong>@Model.ActiveProducts.ToString("N0")</strong>
+    </div>
+</div>
+
+<div class="admin-card">
+    <div class="admin-card-head">
+        <h2><i class="bi bi-grid"></i> دسته‌بندی محصولات</h2>
+        <a class="btn btn-primary" asp-page="/Admin/Products/Edit"><i class="bi bi-plus-circle"></i> محصول جدید</a>
+    </div>
+    <p class="muted" style="margin-top:0">برای مدیریت محصولات هر دسته، روی کارت کلیک کنید.</p>
+
+    <div class="cat-grid">
+        @foreach (var c in Model.Items)
+        {
+            <a class="cat-card" asp-page="/Admin/Products/Index" asp-route-Category="@c.Category">
+                <strong>@c.Name</strong>
+                <span>@c.Count.ToString("N0") محصول · @c.ActiveCount.ToString("N0") فعال</span>
+            </a>
+        }
+    </div>
+</div>

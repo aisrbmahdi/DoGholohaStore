@@ -15,6 +15,7 @@ public class IndexModel(IAdminProductService products) : PageModel
     public async Task OnGetAsync(CancellationToken ct)
     {
         ViewData["Title"] = "محصولات";
+        ViewData["ActivePage"] = "Products";
         Items = await products.ListAsync(Q, Category, null, ct);
     }
 

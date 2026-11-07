@@ -13,5 +13,9 @@ public class LogoutModel : PageModel
         return RedirectToPage("/Admin/Login");
     }
 
-    public IActionResult OnGet() => RedirectToPage("/Admin/Index");
+    public async Task<IActionResult> OnGetAsync()
+    {
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        return RedirectToPage("/Admin/Login");
+    }
 }

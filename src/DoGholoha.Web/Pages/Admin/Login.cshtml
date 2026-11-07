@@ -11,12 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ورود ادمین — دو قلوها</title>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="admin-login-page">
     <form method="post" class="admin-login-card">
-        <p class="store-kicker" style="color:var(--oak)">ADMIN</p>
+        <p class="store-kicker">ADMIN</p>
         <h1>ورود به پنل دو قلوها</h1>
         @if (!string.IsNullOrEmpty(Model.Error))
         {
@@ -25,7 +24,7 @@
         <label>نام کاربری<input asp-for="Username" autocomplete="username" required /></label>
         <label>رمز عبور<input asp-for="Password" type="password" autocomplete="current-password" required /></label>
         <button type="submit" class="btn btn-dark" style="width:100%">ورود</button>
-        <a asp-page="/Index" style="display:block;text-align:center;margin-top:1rem;opacity:.7;font-size:.9rem">بازگشت به فروشگاه</a>
+        <a asp-page="/Index" style="display:block;text-align:center;margin-top:.35rem;opacity:.7;font-size:.9rem;color:inherit;text-decoration:none">بازگشت به فروشگاه</a>
     </form>
 </body>
 </html>

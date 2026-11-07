@@ -11,6 +11,7 @@ public class IndexModel(IAdminOrderService orders) : PageModel
     public async Task OnGetAsync(CancellationToken ct)
     {
         ViewData["Title"] = "سفارش‌ها";
+        ViewData["ActivePage"] = "Orders";
         Items = await orders.ListRecentAsync(100, ct);
     }
 }

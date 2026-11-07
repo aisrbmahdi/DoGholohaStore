@@ -62,6 +62,52 @@ public class AdminOrderService(IUnitOfWork uow) : IAdminOrderService
             items.Select(i => new AdminOrderItemDto(i.ProductName, i.Size, i.Color, i.Quantity, i.UnitPrice)).ToList());
     }
 
+    public async Task<bool> UpdateStatusAsync(Guid id, OrderStatus status, string? trackingCode = null, CancellationToken ct = default)
+    {
+        var order = await uow.Orders.GetByIdAsync(id, ct);
+        if (order is null) return false;
+
+        order.Status = status;
+        order.UpdatedAt = DateTime.UtcNow;
+        uow.Orders.Update(order);
+
+        if (!string.IsNullOrWhiteSpace(trackingCode) || status is OrderStatus.Shipped or OrderStatus.Delivered)
+        {
+            var shipments = await uow.Shipments.ListAsync(s => s.OrderId == id, ct);
+            var ship = shipments.FirstOrDefault();
+            if (ship is not null)
+            {
+                var tracked = await uow.Shipments.GetByIdAsync(ship.Id, ct);
+                if (tracked is not null)
+                {
+                    if (!string.IsNullOrWhiteSpace(trackingCode))
+                        tracked.TrackingCode = trackingCode.Trim();
+                    tracked.Status = status switch
+                    {
+                        OrderStatus.Delivered => "Delivered",
+                        OrderStatus.Shipped => "Shipped",
+                        _ => tracked.Status
+                    };
+                    uow.Shipments.Update(tracked);
+                }
+            }
+            else if (!string.IsNullOrWhiteSpace(trackingCode))
+            {
+                await uow.Shipments.AddAsync(new Domain.Entities.Shipment
+                {
+                    OrderId = id,
+                    Provider = order.ShippingProvider,
+                    TrackingCode = trackingCode.Trim(),
+                    Status = status == OrderStatus.Delivered ? "Delivered" : "Shipped",
+                    ShippedAt = DateTime.UtcNow
+                }, ct);
+            }
+        }
+
+        await uow.SaveChangesAsync(ct);
+        return true;
+    }
+
     private static AdminOrderRowDto Map(Domain.Entities.Order o) => new(
         o.Id,
         o.OrderNumber,

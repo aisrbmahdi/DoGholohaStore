@@ -4,336 +4,95 @@
     var d = Model.Dashboard;
 }
 
-<style>
-    .dash-stats {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .dash-stat {
-        position: relative;
-        background: #fff;
-        border-radius: 14px;
-        padding: 1.1rem 1.25rem;
-        box-shadow: 0 2px 10px rgba(15, 30, 50, 0.06);
-        border: 1px solid #eef1f5;
-        overflow: hidden;
-        transition: transform .18s ease, box-shadow .18s ease;
-    }
-
-        .dash-stat:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(15, 30, 50, 0.10);
-        }
-
-        .dash-stat::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 5px;
-            height: 100%;
-            background: linear-gradient(180deg, #4f8cff, #7c5cff);
-        }
-
-        .dash-stat .stat-label {
-            display: flex;
-            align-items: center;
-            gap: .4rem;
-            font-size: .82rem;
-            color: #7a8794;
-            margin-bottom: .45rem;
-        }
-
-        .dash-stat .stat-value {
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: #1f2d3d;
-            line-height: 1.1;
-            direction: ltr;
-            text-align: right;
-        }
-
-        .dash-stat .stat-unit {
-            font-size: .78rem;
-            font-weight: 500;
-            color: #9aa7b4;
-            margin-right: .25rem;
-        }
-
-        .dash-stat.accent-green::before {
-            background: linear-gradient(180deg, #1fbf75, #17a563);
-        }
-
-        .dash-stat.accent-orange::before {
-            background: linear-gradient(180deg, #ff9f43, #f07b1d);
-        }
-
-        .dash-stat.accent-pink::before {
-            background: linear-gradient(180deg, #f36c9c, #d84d80);
-        }
-
-        .dash-stat.accent-blue::before {
-            background: linear-gradient(180deg, #3d8bfd, #2563eb);
-        }
-
-        .dash-stat.accent-gold::before {
-            background: linear-gradient(180deg, #ffc94d, #e0a800);
-        }
-
-        .dash-stat.accent-purple::before {
-            background: linear-gradient(180deg, #8b5cf6, #6d3fd6);
-        }
-
-        .dash-stat.accent-gold .stat-value {
-            font-size: 1.25rem;
-        }
-
-    /* Recent orders card */
-    .dash-card {
-        background: #fff;
-        border-radius: 14px;
-        border: 1px solid #eef1f5;
-        box-shadow: 0 2px 10px rgba(15, 30, 50, 0.06);
-        overflow: hidden;
-    }
-
-    .dash-card-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1rem 1.4rem;
-        border-bottom: 1px solid #f0f3f7;
-    }
-
-        .dash-card-head h2 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin: 0;
-            color: #1f2d3d;
-        }
-
-        .dash-card-head a {
-            font-size: .82rem;
-            text-decoration: none;
-            color: #2563eb;
-            background: #eef4ff;
-            padding: .3rem .8rem;
-            border-radius: 20px;
-            transition: background .15s ease;
-        }
-
-            .dash-card-head a:hover {
-                background: #dfeaff;
-            }
-
-    .dash-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: .9rem;
-    }
-
-        .dash-table thead th {
-            text-align: right;
-            font-weight: 600;
-            font-size: .78rem;
-            color: #8493a3;
-            padding: .85rem 1.4rem;
-            background: #f9fbfd;
-            border-bottom: 1px solid #eef1f5;
-            white-space: nowrap;
-        }
-
-        .dash-table tbody td {
-            padding: .9rem 1.4rem;
-            border-bottom: 1px solid #f4f6f9;
-            color: #33475b;
-            vertical-align: middle;
-        }
-
-        .dash-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        .dash-table tbody tr:hover {
-            background: #f9fbfd;
-        }
-
-        .dash-table td .sub {
-            color: #9aa7b4;
-            font-size: .76rem;
-        }
-
-    .order-num {
-        font-weight: 600;
-        color: #2563eb;
-        direction: ltr;
-        text-align: right;
-        display: inline-block;
-    }
-
-    .amount {
-        font-weight: 600;
-        direction: ltr;
-        text-align: right;
-        display: inline-block;
-        color: #1f2d3d;
-    }
-
-    .status-badge {
-        display: inline-block;
-        padding: .22rem .65rem;
-        border-radius: 20px;
-        font-size: .75rem;
-        font-weight: 600;
-        background: #eef4ff;
-        color: #2563eb;
-    }
-
-    .empty-state {
-        padding: 2.5rem 1rem;
-        text-align: center;
-        color: #9aa7b4;
-        font-size: .9rem;
-    }
-
-    /* CTA */
-    .dash-actions {
-        margin-top: 1.25rem;
-    }
-
-    .btn-add-product {
-        display: inline-flex;
-        align-items: center;
-        gap: .5rem;
-        background: linear-gradient(135deg, #4f8cff, #7c5cff);
-        color: #fff;
-        text-decoration: none;
-        padding: .7rem 1.4rem;
-        border-radius: 10px;
-        font-weight: 600;
-        font-size: .9rem;
-        box-shadow: 0 4px 14px rgba(79, 140, 255, 0.35);
-        transition: transform .15s ease, box-shadow .15s ease;
-    }
-
-        .btn-add-product:hover {
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(79, 140, 255, 0.45);
-        }
-
-    @@media (max-width: 640px) {
-        .dash-table thead {
-            display: none;
-        }
-
-        .dash-table tbody td {
-            display: block;
-            padding: .5rem 1rem;
-        }
-
-        .dash-table tbody tr {
-            display: block;
-            border-bottom: 1px solid #eef1f5;
-            padding: .5rem 0;
-        }
-
-        .dash-table tbody td::before {
-            content: attr(data-label);
-            display: inline-block;
-            width: 90px;
-            color: #9aa7b4;
-            font-size: .75rem;
-        }
-    }
-</style>
-
-<div class="dash-stats">
-    <div class="dash-stat accent-blue">
-        <div class="stat-label"><i class="bi bi-box-seam"></i> محصولات</div>
-        <div class="stat-value">@d.ProductCount.ToString("N0")</div>
+<div class="admin-stats">
+    <div class="stat">
+        <span><i class="bi bi-box-seam"></i> محصولات</span>
+        <strong>@d.ProductCount.ToString("N0")</strong>
     </div>
-    <div class="dash-stat accent-green">
-        <div class="stat-label"><i class="bi bi-check2-circle"></i> فعال</div>
-        <div class="stat-value">@d.ActiveProductCount.ToString("N0")</div>
+    <div class="stat">
+        <span><i class="bi bi-check2-circle"></i> فعال</span>
+        <strong>@d.ActiveProductCount.ToString("N0")</strong>
     </div>
-    <div class="dash-stat accent-orange">
-        <div class="stat-label"><i class="bi bi-receipt"></i> سفارش‌ها</div>
-        <div class="stat-value">@d.OrderCount.ToString("N0")</div>
+    <div class="stat">
+        <span><i class="bi bi-receipt"></i> سفارش‌ها</span>
+        <strong>@d.OrderCount.ToString("N0")</strong>
     </div>
-    <div class="dash-stat accent-pink">
-        <div class="stat-label"><i class="bi bi-credit-card-2-front"></i> پرداخت‌شده</div>
-        <div class="stat-value">@d.PaidOrderCount.ToString("N0")</div>
+    <div class="stat">
+        <span><i class="bi bi-credit-card-2-front"></i> پرداخت‌شده</span>
+        <strong>@d.PaidOrderCount.ToString("N0")</strong>
     </div>
-    <div class="dash-stat accent-purple">
-        <div class="stat-label"><i class="bi bi-people"></i> مشتری‌ها</div>
-        <div class="stat-value">@d.CustomerCount.ToString("N0")</div>
+    <div class="stat">
+        <span><i class="bi bi-people"></i> مشتری‌ها</span>
+        <strong>@d.CustomerCount.ToString("N0")</strong>
     </div>
-    <div class="dash-stat accent-gold">
-        <div class="stat-label"><i class="bi bi-cash-coin"></i> درآمد پرداخت‌شده</div>
-        <div class="stat-value">@d.Revenue.ToString("N0") <span class="stat-unit">تومان</span></div>
+    <div class="stat wide">
+        <span><i class="bi bi-cash-coin"></i> درآمد پرداخت‌شده</span>
+        <strong>@d.Revenue.ToString("N0") <span class="unit">تومان</span></strong>
     </div>
 </div>
 
-<div class="dash-card">
-    <div class="dash-card-head">
-        <h2>آخرین سفارش‌ها</h2>
-        <a asp-page="/Admin/Orders/Index">مشاهده همه</a>
+<div class="admin-card">
+    <div class="admin-card-head">
+        <h2><i class="bi bi-clock-history"></i> آخرین سفارش‌ها</h2>
+        <a class="btn btn-outline" asp-page="/Admin/Orders/Index">مشاهده همه</a>
     </div>
 
     @if (d.RecentOrders.Count == 0)
     {
         <div class="empty-state">
-            <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:.5rem;"></i>
+            <i class="bi bi-inbox"></i>
             هنوز سفارشی ثبت نشده.
         </div>
     }
     else
     {
-        <table class="dash-table">
-            <thead>
-                <tr>
-                    <th>شماره</th>
-                    <th>مشتری</th>
-                    <th>مبلغ (تومان)</th>
-                    <th>وضعیت</th>
-                    <th>تاریخ</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>شماره</th>
+                        <th>مشتری</th>
+                        <th>مبلغ (تومان)</th>
+                        <th>وضعیت</th>
+                        <th>تاریخ</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
                 @foreach (var o in d.RecentOrders)
                 {
                     <tr>
                         <td data-label="شماره">
-                            <span class="order-num">#@o.OrderNumber</span>
+                            <a class="linkish" asp-page="/Admin/Orders/Details" asp-route-id="@o.Id">#@o.OrderNumber</a>
                         </td>
                         <td data-label="مشتری">
                             <div>@o.CustomerName</div>
-                            <small class="sub">@o.Phone</small>
+                            <small class="muted">@o.Phone</small>
                         </td>
                         <td data-label="مبلغ">
-                            <span class="amount">@o.Total.ToString("N0")</span>
+                            <strong style="direction:ltr;display:inline-block">@o.Total.ToString("N0")</strong>
                         </td>
                         <td data-label="وضعیت">
-                            <span class="status-badge">@o.Status</span>
+                            <span class="status-badge @OrderStatusNames.CssClass(o.Status)">@OrderStatusNames.ToPersian(o.Status)</span>
                         </td>
                         <td data-label="تاریخ">
-                            <span class="sub" style="direction:ltr; text-align:right; display:inline-block;">
+                            <span class="muted" style="direction:ltr;display:inline-block">
                                 @o.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")
                             </span>
                         </td>
+                        <td class="actions" data-label="">
+                            <a asp-page="/Admin/Orders/Details" asp-route-id="@o.Id">جزئیات</a>
+                        </td>
                     </tr>
                 }
-            </tbody>
-        </table>
+                </tbody>
+            </table>
+        </div>
     }
 </div>
 
 <div class="dash-actions">
-    <a class="btn-add-product" asp-page="/Admin/Products/Edit">
+    <a class="btn btn-primary" asp-page="/Admin/Products/Edit">
         <i class="bi bi-plus-circle"></i> افزودن محصول جدید
     </a>
 </div>

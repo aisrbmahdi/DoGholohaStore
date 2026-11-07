@@ -20,7 +20,7 @@ public class EditModel(IAdminProductService products, ProductImageStorage images
 
     public async Task<IActionResult> OnGetAsync(CancellationToken ct)
     {
-        ViewData["Title"] = IsNew ? "افزودن محصول" : "ویرایش محصول";
+        SetPageMeta();
         if (!IsNew)
         {
             var p = await products.GetAsync(Id!.Value, ct);
@@ -32,7 +32,7 @@ public class EditModel(IAdminProductService products, ProductImageStorage images
 
     public async Task<IActionResult> OnPostAsync(CancellationToken ct)
     {
-        ViewData["Title"] = IsNew ? "افزودن محصول" : "ویرایش محصول";
+        SetPageMeta();
         try
         {
             await ApplyUploadsAsync(ct);
@@ -54,6 +54,12 @@ public class EditModel(IAdminProductService products, ProductImageStorage images
             TempData["Error"] = ex.Message;
             return Page();
         }
+    }
+
+    private void SetPageMeta()
+    {
+        ViewData["Title"] = IsNew ? "افزودن محصول" : "ویرایش محصول";
+        ViewData["ActivePage"] = "Products";
     }
 
     public async Task<IActionResult> OnPostRemoveImageAsync(CancellationToken ct)

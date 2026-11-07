@@ -18,4 +18,5 @@ public interface IAdminOrderService
     Task<AdminDashboardDto> GetDashboardAsync(CancellationToken ct = default);
     Task<IReadOnlyList<AdminOrderRowDto>> ListRecentAsync(int take = 50, CancellationToken ct = default);
     Task<AdminOrderDetailDto?> GetOrderAsync(Guid id, CancellationToken ct = default);
+    Task<bool> UpdateStatusAsync(Guid id, OrderStatus status, string? trackingCode = null, CancellationToken ct = default);
 }
